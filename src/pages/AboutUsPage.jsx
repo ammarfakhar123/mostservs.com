@@ -1,8 +1,9 @@
 import React, { useEffect } from 'react';
 import AboutHero from '../components/about/AboutHero';
+import CategoryStatsBar from '../components/category/CategoryStatsBar';
 import MissionVision from '../components/about/MissionVision';
-import AccreditationPartners from '../components/about/AccreditationPartners';
 import CoreValues from '../components/about/CoreValues';
+import AccreditationPartners from '../components/about/AccreditationPartners';
 import IslamabadHeadquarters from '../components/about/IslamabadHeadquarters';
 import CourseInquiryCTA from '../components/course/CourseInquiryCTA';
 
@@ -13,22 +14,25 @@ export default function AboutUsPage({ onOpenEnquiry }) {
 
   return (
     <div className="bg-white">
-      {/* 1. Sub-component: About Hero */}
+      {/* 1. Astutis Photographic Split Hero */}
       <AboutHero />
 
-      {/* 2. Sub-component: Mission & Vision */}
+      {/* 2. Astutis Full-Width Dark Value Strip */}
+      <CategoryStatsBar />
+
+      {/* 3. Astutis 2-Column Editorial Overview + Mission & Vision */}
       <MissionVision />
 
-      {/* 3. Sub-component: Regulated Awarding Partners */}
-      <AccreditationPartners />
-
-      {/* 4. Sub-component: Institutional Core Values */}
+      {/* 4. Astutis Dark Navy Core Values Spotlight Band */}
       <CoreValues />
 
-      {/* 5. Sub-component: Islamabad Headquarters Profile */}
+      {/* 5. Astutis 4-Column Awarding Partners Catalogue */}
+      <AccreditationPartners />
+
+      {/* 6. Astutis Circular-Masked Photo Split — Islamabad Headquarters */}
       <IslamabadHeadquarters />
 
-      {/* 6. Sub-component: Direct Consultation CTA Banner */}
+      {/* 7. Bottom Consultation CTA Banner */}
       <CourseInquiryCTA courseTitle="General Inquiry" onOpenEnquiry={onOpenEnquiry} />
     </div>
   );

@@ -1,8 +1,9 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Menu, ChevronDown } from 'lucide-react';
+import { Menu, ChevronDown, Search } from 'lucide-react';
 import DesktopMegaMenu from './DesktopMegaMenu';
 import MobileNavDrawer from './MobileNavDrawer';
+import SiteSearchModal from './SiteSearchModal';
 import PortalLoginModal from '../common/PortalLoginModal';
 import { navigationData } from '../../data/navigationData';
 import mostLogoImg from '../../assets/images/most-logo.png';
@@ -12,7 +13,19 @@ export default function Header() {
   const [workplaceMenuOpen, setWorkplaceMenuOpen] = useState(false);
   const [mobileDrawerOpen, setMobileDrawerOpen] = useState(false);
   const [portalModalOpen, setPortalModalOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const location = useLocation();
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   const megaTimeoutRef = useRef(null);
   const workplaceTimeoutRef = useRef(null);
@@ -188,27 +201,51 @@ export default function Header() {
             </Link>
           </nav>
 
-          {/* 3. Right Side Actions (Portal Login Button) */}
-          <div className="hidden lg:flex items-center shrink-0">
-            {/* Gradient Blue Portal Login Button */}
+          {/* 3. Right Side Actions (Search Icon + Portal Login Button) */}
+          <div className="hidden lg:flex items-center gap-2.5 shrink-0">
             <button
               type="button"
-              onClick={() => setPortalModalOpen(true)}
+              onClick={() => {
+                setMegaMenuOpen(false);
+                setWorkplaceMenuOpen(false);
+                setSearchOpen(true);
+              }}
+              aria-label="Search site"
+              title="Search (Ctrl+K)"
+              className="w-10 h-10 rounded-xl text-slate-700 hover:text-[#0F7BFF] hover:bg-slate-100 flex items-center justify-center transition-colors cursor-pointer"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+
+            {/* Gradient Blue Portal Login Button */}
+            <a
+              href="https://www.mostlearnerportal.com/"
+              target="_blank"
+              rel="noopener noreferrer"
               className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#0098D4] to-[#0F7BFF] hover:from-[#0085BA] hover:to-[#0066EB] text-white text-sm font-bold shadow-[0_4px_14px_rgba(15,123,255,0.35)] hover:shadow-[0_6px_20px_rgba(15,123,255,0.5)] transition-all hover:scale-102 cursor-pointer inline-flex items-center justify-center"
             >
               <span>Portal Login</span>
-            </button>
+            </a>
           </div>
 
           {/* 4. Mobile Menu Trigger */}
-          <div className="flex items-center gap-2 lg:hidden">
+          <div className="flex items-center gap-1.5 lg:hidden">
             <button
               type="button"
-              onClick={() => setPortalModalOpen(true)}
-              className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#0098D4] to-[#0F7BFF] text-white text-xs font-bold shadow-xs"
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search site"
+              className="p-2 rounded-xl text-slate-700 hover:text-[#0F7BFF] hover:bg-slate-100 transition-colors cursor-pointer"
+            >
+              <Search className="w-5 h-5" />
+            </button>
+            <a
+              href="https://www.mostlearnerportal.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-[#0098D4] to-[#0F7BFF] text-white text-xs font-bold shadow-xs inline-flex items-center justify-center"
             >
               Portal Login
-            </button>
+            </a>
             <button
               type="button"
               onClick={() => setMobileDrawerOpen(true)}
@@ -238,6 +275,12 @@ export default function Header() {
           }}
         />
       </header>
+
+      {/* Site Search Modal */}
+      <SiteSearchModal
+        isOpen={searchOpen}
+        onClose={() => setSearchOpen(false)}
+      />
 
       {/* Portal Login Modal */}
       <PortalLoginModal

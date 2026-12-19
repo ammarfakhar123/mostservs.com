@@ -216,16 +216,15 @@ export default function MobileNavDrawer({ isOpen, onClose, onOpenPortal }) {
 
             {/* Portal Login Button */}
             <div className="pt-2">
-              <button
-                type="button"
-                onClick={() => {
-                  onClose();
-                  if (onOpenPortal) onOpenPortal();
-                }}
-                className="w-full p-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0098D4] to-[#0F7BFF] text-center shadow-md hover:from-[#0085BA] hover:to-[#0066EB] transition-all"
+              <a
+                href="https://www.mostlearnerportal.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={onClose}
+                className="block w-full p-3 rounded-xl text-sm font-bold text-white bg-gradient-to-r from-[#0098D4] to-[#0F7BFF] text-center shadow-md hover:from-[#0085BA] hover:to-[#0066EB] transition-all"
               >
                 Portal Login
-              </button>
+              </a>
             </div>
           </div>
         </div>

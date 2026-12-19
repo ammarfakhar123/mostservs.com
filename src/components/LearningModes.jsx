@@ -4,7 +4,7 @@ import { Monitor, Video, Building2, Check, ArrowRight, Users } from 'lucide-reac
 import RevealOnScroll from './animation/RevealOnScroll';
 
 import onlineLearningImg from '../assets/images/learning-online.png';
-import virtualSeminarImg from '../assets/images/hero-seminar.png';
+import virtualSeminarImg from '../assets/images/learning-virtual.jpg';
 import companyCollabImg from '../assets/images/hero-collaboration.png';
 
 const modesData = {
@@ -134,13 +134,6 @@ export default function LearningModes({ onOpenEnquiry }) {
                     'linear-gradient(90deg, rgba(7,14,26,0.1) 0%, rgba(7,14,26,0.85) 90%, rgba(7,14,26,1) 100%)',
                 }}
               />
-              {/* Overlay learners badge on bottom-left */}
-              <div className="absolute bottom-6 left-6 z-10">
-                <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#0F7BFF] text-white text-xs font-bold">
-                  <Users className="w-3.5 h-3.5" />
-                  <span>{current.learnersBadge}</span>
-                </div>
-              </div>
             </div>
 
             {/* Right Content Side */}

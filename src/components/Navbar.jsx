@@ -48,13 +48,14 @@ export default function Navbar({ onOpenEnquiry }) {
           >
             <PhoneCall className="w-4 h-4" />
           </a>
-          <button
-            type="button"
-            onClick={() => onOpenEnquiry('Learner Portal Login')}
+          <a
+            href="https://www.mostlearnerportal.com/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="px-3 py-2 text-sm font-bold text-slate-700 hover:text-slate-950 transition-colors"
           >
             Log in
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => onOpenEnquiry('Get Started with MOST Services')}

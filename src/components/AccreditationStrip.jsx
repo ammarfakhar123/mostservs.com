@@ -80,47 +80,43 @@ export default function AccreditationStrip({ onOpenEnquiry }) {
                 All Courses
               </Link>
 
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry('Advisor Consultation')}
+              <Link
+                to="/contact"
                 className="text-[15px] font-bold text-slate-900 hover:text-[#0F7BFF] inline-flex items-center gap-2 transition-colors cursor-pointer group"
               >
                 <span>Talk to an Advisor</span>
                 <ArrowRight className="w-4 h-4 text-slate-900 group-hover:text-[#0F7BFF] group-hover:translate-x-1 transition-transform stroke-[2.5]" />
-              </button>
+              </Link>
             </div>
 
             {/* Bottom row: Exactly styled buttons like All Courses */}
             <div className="flex flex-wrap items-center gap-3">
               {/* Platinum Customer Support */}
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry('Platinum Customer Support')}
+              <Link
+                to="/contact"
                 className="px-5 py-3.5 rounded-[18px] bg-[#070E1A] hover:bg-slate-900 text-white text-[13.5px] font-bold transition-all hover:scale-[1.02] inline-flex items-center gap-2.5 cursor-pointer"
               >
                 <Trophy className="w-[18px] h-[18px] text-[#0098D4] stroke-[2.2] shrink-0" />
                 <span>Platinum Customer Support</span>
-              </button>
+              </Link>
 
               {/* NEBOSH Accredited Provider */}
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry('NEBOSH & OTHM Accreditations')}
+              <Link
+                to="/contact"
                 className="px-5 py-3.5 rounded-[18px] bg-[#070E1A] hover:bg-slate-900 text-white text-[13.5px] font-bold transition-all hover:scale-[1.02] inline-flex items-center gap-2.5 cursor-pointer"
               >
                 <ShieldCheck className="w-[18px] h-[18px] text-[#0098D4] stroke-[2.2] shrink-0" />
                 <span>NEBOSH Accredited Provider</span>
-              </button>
+              </Link>
 
               {/* World Wide */}
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry('Worldwide Online & Distance Training')}
+              <Link
+                to="/contact"
                 className="px-5 py-3.5 rounded-[18px] bg-[#070E1A] hover:bg-slate-900 text-white text-[13.5px] font-bold transition-all hover:scale-[1.02] inline-flex items-center gap-2.5 cursor-pointer"
               >
                 <Globe className="w-[18px] h-[18px] text-[#0098D4] stroke-[2.2] shrink-0" />
                 <span>World Wide</span>
-              </button>
+              </Link>
             </div>
           </div>
 

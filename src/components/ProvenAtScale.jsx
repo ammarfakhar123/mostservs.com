@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { GraduationCap, Globe, Trophy, Briefcase, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { GraduationCap, Monitor, Globe, Trophy, ArrowRight, ShieldCheck, Check } from 'lucide-react';
 import { AnimatedCounter, RevealOnScroll } from './animation';
 
 const statsData = [
@@ -9,23 +9,36 @@ const statsData = [
     icon: GraduationCap,
     iconColor: 'text-[#0098D4]',
     iconBg: 'bg-[#0098D4]/10',
-    target: 30000,
-    suffix: '+',
+    target: 30,
+    suffix: 'K',
     title: 'Qualified Learners',
-    description: 'Certified professionals graduated since 2009',
+    description: 'Work with one of the leading HSE training providers in the world.',
     indexLabel: 'Pass benchmark',
     indexValue: '92%',
     progressPercent: 92,
   },
   {
-    id: 'countries',
-    icon: Globe,
+    id: 'online-learners',
+    icon: Monitor,
     iconColor: 'text-[#0F7BFF]',
     iconBg: 'bg-[#0F7BFF]/10',
-    target: 35,
-    suffix: '+',
+    target: 5,
+    suffix: 'K',
+    title: 'Online Learners',
+    description: 'We understand how people learn best, and how to remove traditional barriers to learning.',
+    indexLabel: 'Digital completion',
+    indexValue: '95%',
+    progressPercent: 95,
+  },
+  {
+    id: 'countries',
+    icon: Globe,
+    iconColor: 'text-[#0098D4]',
+    iconBg: 'bg-[#0098D4]/10',
+    target: 30,
+    suffix: '',
     title: 'Active Countries',
-    description: 'Global reach across UK, Middle East & Asia',
+    description: 'We have a vibrant international learning community, and deliver services around the world.',
     indexLabel: 'Global presence',
     indexValue: '78%',
     progressPercent: 78,
@@ -35,27 +48,14 @@ const statsData = [
     icon: Trophy,
     iconColor: 'text-[#F59E0B]',
     iconBg: 'bg-[#F59E0B]/10',
-    target: 98.4,
-    decimals: 1,
+    target: 98,
+    decimals: 0,
     suffix: '%',
-    title: 'Client Satisfaction',
-    description: 'Rated exceptional on independent audits',
-    indexLabel: 'Audit score',
-    indexValue: '98.4%',
+    title: 'Customer Satisfaction',
+    description: 'We take pride in delivering quality services with complete reassurance for customers.',
+    indexLabel: 'Satisfaction score',
+    indexValue: '98%',
     progressPercent: 98,
-  },
-  {
-    id: 'corporate',
-    icon: Briefcase,
-    iconColor: 'text-[#0098D4]',
-    iconBg: 'bg-[#0098D4]/10',
-    target: 500,
-    suffix: '+',
-    title: 'Corporate Clients',
-    description: 'From local leaders to multinational enterprises',
-    indexLabel: 'Corporate retention',
-    indexValue: '85%',
-    progressPercent: 85,
   },
 ];
 
@@ -87,7 +87,7 @@ export default function ProvenAtScale({ onOpenEnquiry }) {
           </button>
         </div>
 
-        {/* 4 Dark Metric Cards Grid with Animated Counters */}
+        {/* 4 Dark Metric Cards Grid (Original Layout) with Image 2 Content */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {statsData.map((stat, idx) => {
             const Icon = stat.icon;
@@ -124,62 +124,17 @@ export default function ProvenAtScale({ onOpenEnquiry }) {
                       </span>
                     </div>
 
-                    <h4 className="text-base font-bold text-white mb-1">
+                    <h4 className="text-base font-bold text-white mb-1.5">
                       {stat.title}
                     </h4>
                     <p className="text-xs text-slate-400 leading-relaxed">
                       {stat.description}
                     </p>
                   </div>
-
-                  {/* Bottom Performance Index Bar */}
-                  <div className="pt-6 mt-6 border-t border-slate-800/80">
-                    <div className="flex items-center justify-between text-[11px] font-semibold text-slate-400 mb-2">
-                      <span className="text-[#0098D4]">{stat.indexLabel}</span>
-                      <span className="text-slate-200">{stat.indexValue}</span>
-                    </div>
-                    {/* Progress bar line (Logo Blue Gradient, No Green) */}
-                    <div className="h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
-                      <div
-                        className="h-full bg-gradient-to-r from-[#0098D4] to-[#0F7BFF] rounded-full transition-all duration-1000 ease-out"
-                        style={{ width: `${stat.progressPercent}%` }}
-                      />
-                    </div>
-                  </div>
                 </div>
               </RevealOnScroll>
             );
           })}
-        </div>
-
-        {/* Bottom Trust Bar */}
-        <div className="mt-8 rounded-2xl bg-[#070E1A] p-4 sm:p-5 border border-slate-800 flex flex-wrap items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center gap-4 sm:gap-8 text-xs font-semibold text-slate-300">
-            <div className="flex items-center gap-2">
-              <Trophy className="w-4 h-4 text-[#F59E0B]" />
-              <span>Platinum Customer Service Award 2026</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#0F7BFF]" />
-              <span>SECP Incorporated &amp; ISO Aligned</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <div className="w-4 h-4 rounded-full bg-[#0098D4]/20 text-[#0098D4] flex items-center justify-center">
-                <Check className="w-3 h-3 stroke-[2.5]" />
-              </div>
-              <span>98% Would Recommend MostServs</span>
-            </div>
-          </div>
-
-          <Link
-            to="/about-us"
-            className="text-xs font-bold text-[#0F7BFF] hover:text-[#4B9EFF] inline-flex items-center gap-1 transition-colors"
-          >
-            <span>View accreditations</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
         </div>
       </div>
     </section>

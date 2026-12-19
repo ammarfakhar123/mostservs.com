@@ -1,39 +1,50 @@
-import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import React, { lazy, Suspense } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import Header from './components/layout/Header';
 import Footer from './components/layout/Footer';
 import ScrollToTop from './components/common/ScrollToTop';
 import ErrorBoundary from './components/common/ErrorBoundary';
-import EnquiryModal from './components/EnquiryModal';
+import FloatingSocialDock from './components/common/FloatingSocialDock';
+import DailyLimitModal from './components/common/DailyLimitModal';
 
 // Global Animation Architecture
 import {
   AnimationProvider,
-  AnimatedCursor,
   ScrollProgress,
   ToastProvider,
 } from './components/animation';
 
-// Pages
+// Home loads eagerly for instant First Contentful Paint; inner routes are lazy-loaded
 import HomePage from './pages/HomePage';
-import QualificationsHubPage from './pages/QualificationsHubPage';
-import CategoryPage from './pages/CategoryPage';
-import CourseDetailPage from './pages/CourseDetailPage';
-import CustomizedCoursesPage from './pages/workplace/CustomizedCoursesPage';
-import ConsultationServicesPage from './pages/workplace/ConsultationServicesPage';
-import WorkplaceFAQsPage from './pages/workplace/WorkplaceFAQsPage';
-import ServicesPage from './pages/ServicesPage';
-import TaxSecpPage from './pages/TaxSecpPage';
-import CertificateVerificationPage from './pages/CertificateVerificationPage';
-import AboutUsPage from './pages/AboutUsPage';
-import ContactPage from './pages/ContactPage';
+const QualificationsHubPage = lazy(() => import('./pages/QualificationsHubPage'));
+const CategoryPage = lazy(() => import('./pages/CategoryPage'));
+const CourseDetailPage = lazy(() => import('./pages/CourseDetailPage'));
+const CustomizedCoursesPage = lazy(() => import('./pages/workplace/CustomizedCoursesPage'));
+const ConsultationServicesPage = lazy(() => import('./pages/workplace/ConsultationServicesPage'));
+const WorkplaceFAQsPage = lazy(() => import('./pages/workplace/WorkplaceFAQsPage'));
+const ServicesPage = lazy(() => import('./pages/ServicesPage'));
+const TaxSecpPage = lazy(() => import('./pages/TaxSecpPage'));
+const CertificateVerificationPage = lazy(() => import('./pages/CertificateVerificationPage'));
+const AboutUsPage = lazy(() => import('./pages/AboutUsPage'));
+const ContactPage = lazy(() => import('./pages/ContactPage'));
 
-function AnimatedAppRoutes({ onOpenEnquiry }) {
+function RouteLoader() {
+  return (
+    <div className="min-h-[60vh] flex items-center justify-center bg-white">
+      <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#0098D4] animate-spin" />
+    </div>
+  );
+}
+
+function AnimatedAppRoutes() {
   const location = useLocation();
+  const navigate = useNavigate();
+  const onOpenEnquiry = () => navigate('/contact');
 
   return (
     <div key={location.pathname} className="animate-fade-in flex-1 flex flex-col">
-      <Routes location={location}>
+      <Suspense fallback={<RouteLoader />}>
+        <Routes location={location}>
         {/* 1. Preserved Finished Homepage */}
         <Route path="/" element={<HomePage onOpenEnquiry={onOpenEnquiry} />} />
 
@@ -113,37 +124,38 @@ function AnimatedAppRoutes({ onOpenEnquiry }) {
         {/* Fallback wildcard */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      </Suspense>
     </div>
   );
 }
 
 export default function App() {
-  const [enquiryTopic, setEnquiryTopic] = useState(null);
-
   return (
     <BrowserRouter>
       <AnimationProvider>
         <ScrollToTop />
         <ScrollProgress />
-        <AnimatedCursor />
         <ToastProvider />
 
-        <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans selection:bg-[#F37021]/20 selection:text-[#F37021]">
+        <div className="min-h-screen flex flex-col bg-white text-slate-900 font-sans selection:bg-[#0F7BFF]/20 selection:text-[#0F7BFF]">
           {/* Persistent Global Header with Mega Menu */}
           <Header />
 
           {/* Dynamic Route Pages with Smooth Entrance Transitions */}
           <main className="flex-1 flex flex-col">
             <ErrorBoundary>
-              <AnimatedAppRoutes onOpenEnquiry={setEnquiryTopic} />
+              <AnimatedAppRoutes />
             </ErrorBoundary>
           </main>
 
           {/* Persistent 5-Column Agency Footer */}
           <Footer />
 
-          {/* Global Modal Enquiry Trigger */}
-          <EnquiryModal topic={enquiryTopic} onClose={() => setEnquiryTopic(null)} />
+          {/* Floating Social Dock (Right) & Standalone WhatsApp Button (Left) */}
+          <FloatingSocialDock />
+
+          {/* Global Daily IP Rate-Limit Popup (3 enquiries/day) */}
+          <DailyLimitModal />
         </div>
       </AnimationProvider>
     </BrowserRouter>

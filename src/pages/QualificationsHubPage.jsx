@@ -1,13 +1,13 @@
 import React, { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Award, ArrowRight, ShieldCheck, HardHat, Cpu, ShieldAlert, Laptop } from 'lucide-react';
-import Breadcrumb from '../components/layout/Breadcrumb';
+import PageHeroBanner from '../components/common/PageHeroBanner';
 import CategoryStatsBar from '../components/category/CategoryStatsBar';
 import CourseInquiryCTA from '../components/course/CourseInquiryCTA';
 import { categoriesData } from '../data/categoriesData';
 import { coursesData } from '../data/coursesData';
 import { getCourseImage } from '../assets/courses';
-import hseBannerImg from '../assets/images/hse-banner.jpg';
+import hseBannerImg from '../assets/images/qualifications-hub-hero.jpg';
 
 const categoryIcons = {
   hse: HardHat,
@@ -21,81 +21,43 @@ export default function QualificationsHubPage({ onOpenEnquiry }) {
     document.title = 'Regulated Professional Qualifications | MOST Services Pvt Ltd';
   }, []);
 
-  const allCourses = Object.values(coursesData);
+  const seenSlugs = new Set();
+  const allCourses = Object.values(coursesData).filter((c) => {
+    if (!c || seenSlugs.has(c.slug)) return false;
+    seenSlugs.add(c.slug);
+    return true;
+  });
   const categoriesList = Object.values(categoriesData);
 
   return (
     <div className="bg-white">
-      {/* Hero Section: Dark Photographic Theme Matching Astutis Category Banner */}
-      <section className="relative text-white overflow-hidden bg-[#0E1017] border-b border-white/[0.08]">
-        {/* Right-Positioned Natural Photograph with Horizontal Gradient Fade */}
-        <div className="absolute top-0 right-0 bottom-0 w-full lg:w-[60%] overflow-hidden pointer-events-none">
-          <img
-            src={hseBannerImg}
-            alt="Regulated UK &amp; International Qualifications"
-            fetchPriority="high"
-            loading="eager"
-            decoding="async"
-            className="w-full h-full object-cover object-center lg:object-right filter contrast-105 saturate-110 brightness-95"
-          />
-          {/* Subtle Warm Amber Industrial Glow */}
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              background:
-                'radial-gradient(circle at 80% 45%, rgba(245, 158, 11, 0.20) 0%, rgba(243, 112, 33, 0.10) 45%, transparent 75%)',
-            }}
-          />
-        </div>
-
-        {/* Seamless Horizontal Gradient: Solid Dark Charcoal on left, Fading into photo on right */}
-        <div
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(90deg, #0E1017 0%, #0E1017 40%, rgba(14, 16, 23, 0.92) 54%, rgba(14, 16, 23, 0.50) 72%, rgba(14, 16, 23, 0.10) 95%, transparent 100%)',
-          }}
-        />
-
-        {/* Vertical gradient for mobile */}
-        <div
-          className="absolute inset-0 lg:hidden pointer-events-none"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(14, 16, 23, 0.75) 0%, rgba(14, 16, 23, 0.96) 50%, #0E1017 100%)',
-          }}
-        />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16 relative z-10 w-full">
-          {/* Breadcrumb with High Contrast Crisp Styling */}
-          <div className="mb-6">
-            <Breadcrumb isDark={true} items={[{ label: 'Qualifications' }]} />
+      {/* Hero Section: Clean Light Split Banner Matching Site Theme */}
+      <PageHeroBanner
+        breadcrumbItems={[{ label: 'Qualifications' }]}
+        eyebrow="UK Ofqual & International Awards"
+        titlePrefix="Regulated"
+        titleHighlight="Qualifications"
+        subtitle="Advance your professional and corporate career with accredited qualifications from Ofqual-regulated UK awarding bodies and global safety institutes — from foundation certificates to Level 7 postgraduate diplomas."
+        image={hseBannerImg}
+        imageAlt="Regulated UK and International Qualifications"
+        cardTag="Approved Centre"
+        cardTitle="OTHM · IOSH · AOSH · ICTQual"
+        cardSubtitle="Foundation Certificates to Level 7 Postgraduate Diplomas"
+        actions={
+          <div className="flex flex-wrap gap-2.5">
+            {categoriesList.map((cat) => (
+              <Link
+                key={cat.id}
+                to={`/qualifications/${cat.slug}`}
+                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-gradient-to-r hover:from-[#0098D4] hover:to-[#0F7BFF] text-white text-xs sm:text-sm font-semibold transition-all shadow-xs hover:scale-102"
+              >
+                <span>{cat.shortTitle}</span>
+                <ArrowRight className="w-3.5 h-3.5 opacity-80" />
+              </Link>
+            ))}
           </div>
-
-          <div className="max-w-2xl lg:max-w-xl space-y-5">
-            <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold text-white tracking-tight leading-[1.08]">
-              Regulated Qualifications
-            </h1>
-
-            <p className="text-sm sm:text-base text-slate-300 leading-relaxed font-normal">
-              Advance your professional and corporate career with accredited qualifications from Ofqual-regulated UK awarding bodies and global safety institutes — from foundation certificates to Level 7 postgraduate diplomas.
-            </p>
-
-            <div className="flex flex-wrap gap-2.5 pt-2">
-              {categoriesList.map((cat) => (
-                <Link
-                  key={cat.id}
-                  to={`/qualifications/${cat.slug}`}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-gradient-to-r hover:from-[#0098D4] hover:to-[#0F7BFF] text-white text-xs sm:text-sm font-semibold transition-all border border-white/20 hover:scale-102"
-                >
-                  <span>{cat.shortTitle}</span>
-                  <ArrowRight className="w-3.5 h-3.5 opacity-80" />
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+        }
+      />
 
       {/* Stats Bar */}
       <CategoryStatsBar />

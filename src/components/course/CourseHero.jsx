@@ -46,25 +46,19 @@ export default function CourseHero({ course, onOpenEnquiry }) {
               Admissions: <span className="text-[#0F7BFF]">Contact for Latest Fees &amp; Upcoming Cohorts</span>
             </div>
 
-            {/* Astutis 4-Button Row */}
+            {/* Action Button Row */}
             <div className="pt-2 flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry(`Download Course Guide: ${course.title}`)}
-                className="px-4 py-2.5 rounded-full border border-slate-300 hover:border-slate-800 text-slate-800 text-xs font-bold transition-all inline-flex items-center gap-2 cursor-pointer shadow-2xs hover:shadow-xs"
-              >
-                <Download className="w-3.5 h-3.5 text-[#0F7BFF]" />
-                <span>Course Guide</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => onOpenEnquiry && onOpenEnquiry(`Online Demo Request: ${course.title}`)}
-                className="px-4 py-2.5 rounded-full border border-slate-300 hover:border-slate-800 text-slate-800 text-xs font-bold transition-all inline-flex items-center gap-2 cursor-pointer shadow-2xs hover:shadow-xs"
-              >
-                <Play className="w-3.5 h-3.5 text-[#0F7BFF]" />
-                <span>Online Demo</span>
-              </button>
+              {course.courseGuidePdf && (
+                <a
+                  href={course.courseGuidePdf}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 rounded-full border border-slate-300 hover:border-slate-800 text-slate-800 text-xs font-bold transition-all inline-flex items-center gap-2 cursor-pointer shadow-2xs hover:shadow-xs"
+                >
+                  <Download className="w-3.5 h-3.5 text-[#0F7BFF]" />
+                  <span>Course Guide</span>
+                </a>
+              )}
 
               <button
                 type="button"

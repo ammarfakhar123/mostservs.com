@@ -5,7 +5,6 @@ import {
   Phone,
   Mail,
   Linkedin,
-  Youtube,
   Instagram,
   Facebook,
   CheckCircle2,
@@ -56,13 +55,13 @@ export default function Footer() {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-slate-400 shrink-0" />
-                <a href="mailto:info@mostservices.com" className="hover:text-[#0F7BFF] transition-colors">
-                  info@mostservices.com
+                <a href="mailto:info@mostservs.com" className="hover:text-[#0F7BFF] transition-colors">
+                  info@mostservs.com
                 </a>
               </div>
             </div>
 
-            {/* Follow Us Social Icons */}
+            {/* Follow Us Social Icons (4 Socials + WhatsApp) */}
             <div className="pt-3">
               <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">
                 FOLLOW US
@@ -70,7 +69,7 @@ export default function Footer() {
               <div className="flex items-center gap-2">
                 {/* LinkedIn */}
                 <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/company/most-services/posts/"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
@@ -79,9 +78,20 @@ export default function Footer() {
                   <Linkedin className="w-4 h-4" />
                 </a>
 
+                {/* Instagram */}
+                <a
+                  href="https://www.instagram.com/mostservs/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="w-8 h-8 rounded-lg border border-slate-300 flex items-center justify-center text-slate-600 hover:text-[#E4405F] hover:border-[#E4405F] transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+
                 {/* X */}
                 <a
-                  href="https://twitter.com"
+                  href="https://x.com/MostServs"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="X"
@@ -92,37 +102,29 @@ export default function Footer() {
                   </svg>
                 </a>
 
-                {/* YouTube */}
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="YouTube"
-                  className="w-8 h-8 rounded-lg border border-slate-300 flex items-center justify-center text-slate-600 hover:text-[#FF0000] hover:border-[#FF0000] transition-colors"
-                >
-                  <Youtube className="w-4 h-4" />
-                </a>
-
-                {/* Instagram */}
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Instagram"
-                  className="w-8 h-8 rounded-lg border border-slate-300 flex items-center justify-center text-slate-600 hover:text-[#E4405F] hover:border-[#E4405F] transition-colors"
-                >
-                  <Instagram className="w-4 h-4" />
-                </a>
-
                 {/* Facebook */}
                 <a
-                  href="https://facebook.com"
+                  href="https://www.facebook.com/MOSTservs"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Facebook"
                   className="w-8 h-8 rounded-lg border border-slate-300 flex items-center justify-center text-slate-600 hover:text-[#1877F2] hover:border-[#1877F2] transition-colors"
                 >
                   <Facebook className="w-4 h-4" />
+                </a>
+
+                {/* WhatsApp (+923365555683) */}
+                <a
+                  href="https://wa.me/923365555683"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp"
+                  title="WhatsApp +923365555683"
+                  className="w-8 h-8 rounded-lg border border-slate-300 flex items-center justify-center text-slate-600 hover:text-[#25D366] hover:border-[#25D366] transition-colors"
+                >
+                  <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                    <path d="M20.52 3.48A11.82 11.82 0 0 0 12.07 0C5.53 0 .2 5.33.2 11.87c0 2.09.55 4.13 1.59 5.93L0 24l6.37-1.67a11.86 11.86 0 0 0 5.69 1.45h.01c6.54 0 11.87-5.33 11.87-11.87 0-3.17-1.24-6.15-3.42-8.43ZM12.07 21.78h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.78.99 1.01-3.68-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.44 4.43-9.87 9.88-9.87 2.64 0 5.12 1.03 6.98 2.9a9.82 9.82 0 0 1 2.89 6.98c0 5.45-4.43 9.9-9.83 9.9Zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z" />
+                  </svg>
                 </a>
               </div>
             </div>
@@ -291,46 +293,6 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
-        </div>
-
-        {/* Embedded Dark Newsletter Box */}
-        <div className="rounded-3xl bg-[#070E1A] p-6 sm:p-8 border border-slate-800 mb-12">
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div className="space-y-1">
-              <h4 className="text-lg sm:text-xl font-bold text-white">
-                Stay ahead of the curve
-              </h4>
-              <p className="text-xs sm:text-sm text-slate-400">
-                Monthly updates on H&amp;S legislation, new courses, and industry insights. No spam.
-              </p>
-            </div>
-
-            <div className="w-full lg:max-w-md">
-              {subscribed ? (
-                <div className="flex items-center gap-2 text-[#0098D4] text-xs sm:text-sm font-semibold">
-                  <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <span>Thank you for subscribing to MostServs updates!</span>
-                </div>
-              ) : (
-                <form onSubmit={handleSubscribe} className="flex items-center gap-2">
-                  <input
-                    type="email"
-                    required
-                    placeholder="your@email.com"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    className="flex-1 px-4 py-3 rounded-xl bg-slate-900 border border-slate-700/80 text-white text-xs sm:text-sm placeholder:text-slate-500 focus:outline-hidden focus:border-[#0F7BFF] transition-colors"
-                  />
-                  <button
-                    type="submit"
-                    className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0098D4] to-[#0F7BFF] hover:from-[#0085BA] hover:to-[#0066EB] text-white text-xs sm:text-sm font-bold transition-all hover:scale-102 cursor-pointer shrink-0"
-                  >
-                    Subscribe
-                  </button>
-                </form>
-              )}
-            </div>
           </div>
         </div>
 

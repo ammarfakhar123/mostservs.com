@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, MessageCircle } from 'lucide-react';
-import heroSeminarImg from '../assets/images/hero-seminar.png';
+import heroSeminarImg from '../assets/images/home-hero-clear.jpg';
 import { MagneticButton, RevealOnScroll } from './animation';
 import { siteConfig } from '../data/siteConfig';
 
@@ -17,8 +17,7 @@ export default function Hero({ onOpenEnquiry }) {
             <RevealOnScroll animation="fade-up" delay={0}>
               {/* Pill Eyebrow */}
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#070E1A] text-white text-xs font-semibold">
-                <span className="w-2 h-2 rounded-full bg-[#0098D4] animate-pulse" />
-                <span>Trusted by 5,000+ organisations worldwide</span>
+                <span>MOST Services Quality Courses</span>
               </div>
             </RevealOnScroll>
 
@@ -82,14 +81,14 @@ export default function Hero({ onOpenEnquiry }) {
                     alt="NEBOSH and OTHM Classroom Training"
                     fetchPriority="high"
                     decoding="async"
-                    className="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700"
+                    className="w-full h-full object-cover object-top opacity-100 group-hover:scale-105 transition-transform duration-700"
                   />
-                  {/* Gradient vignette */}
+                  {/* Full dark navy-blue atmospheric overlay matching brand tone */}
                   <div
-                    className="absolute inset-0"
+                    className="absolute inset-0 pointer-events-none"
                     style={{
                       background:
-                        'linear-gradient(180deg, rgba(7,14,26,0.1) 0%, rgba(7,14,26,0.92) 85%, rgba(7,14,26,0.98) 100%)',
+                        'linear-gradient(180deg, rgba(12, 35, 58, 0.42) 0%, rgba(10, 25, 44, 0.58) 48%, rgba(7, 14, 26, 0.88) 80%, rgba(7, 14, 26, 0.98) 100%)',
                     }}
                   />
 

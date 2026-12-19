@@ -1,20 +1,34 @@
 import React, { useState } from 'react';
 import { X, CheckCircle2, ArrowRight } from 'lucide-react';
 import toast from 'react-hot-toast';
+import { sendEnquiryEmail } from '../utils/sendEnquiryEmail';
 
 export default function EnquiryModal({ topic, onClose }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [notes, setNotes] = useState('');
+  const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
 
   if (!topic) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!name.trim() || !email.trim()) return;
+    if (!name.trim() || !email.trim() || sending) return;
+    setSending(true);
+
+    const result = await sendEnquiryEmail({
+      name: name.trim(),
+      email: email.trim(),
+      topic,
+      message: notes.trim() || `Enquiry requested for ${topic}.`,
+    });
+
+    setSending(false);
+    if (result?.rateLimited || result?.botBlocked) return;
+
     setSent(true);
-    toast.success(`Inquiry received for ${topic}! An academic advisor will reach out shortly.`, {
+    toast.success(`Inquiry received for ${topic}! An academic advisor will contact you within 1 business day.`, {
       id: 'enquiry-success',
     });
   };
@@ -89,9 +103,10 @@ export default function EnquiryModal({ topic, onClose }) {
             />
             <button
               type="submit"
-              className="w-full btn-primary py-2.5 text-sm inline-flex items-center justify-center gap-1.5 group cursor-pointer"
+              disabled={sending}
+              className="w-full btn-primary py-2.5 text-sm inline-flex items-center justify-center gap-1.5 group cursor-pointer disabled:opacity-60"
             >
-              <span>Submit Request</span>
+              <span>{sending ? 'Sending...' : 'Submit Request'}</span>
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
           </form>

@@ -4,10 +4,10 @@ import { ArrowRight, Star, Users, ChevronLeft, ChevronRight } from 'lucide-react
 
 import safetyInspectImg from '../assets/courses/course-safety-inspection.jpg';
 import industrialHseImg from '../assets/courses/course-industrial-hse.jpg';
-import hseBannerImg from '../assets/images/hse-banner.jpg';
-import seminarImg from '../assets/images/hero-seminar.png';
-import collabImg from '../assets/images/hero-collaboration.png';
-import learningOnlineImg from '../assets/images/learning-online.png';
+import hseBannerImg from '../assets/courses/course-othm-hse-l6.jpg';
+import seminarImg from '../assets/courses/course-ictqual-ab.jpg';
+import collabImg from '../assets/courses/course-iosh-managing.jpg';
+import learningOnlineImg from '../assets/courses/course-othm-hse-l3.jpg';
 import cyberBannerImg from '../assets/images/cyber-banner.jpg';
 
 const filterCategories = ['All Courses', 'OTHM', 'IOSH', 'AOSH', 'Short Courses'];

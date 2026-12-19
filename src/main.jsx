@@ -8,3 +8,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
     <App />
   </React.StrictMode>
 );
+
+// Immediately remove preloader once React mounts (if fast, user sees zero flash)
+const preloader = document.getElementById('app-preloader');
+if (preloader) {
+  preloader.remove();
+}

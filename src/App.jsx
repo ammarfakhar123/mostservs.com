@@ -30,8 +30,33 @@ const ContactPage = lazy(() => import('./pages/ContactPage'));
 
 function RouteLoader() {
   return (
-    <div className="min-h-[60vh] flex items-center justify-center bg-white">
-      <div className="w-8 h-8 rounded-full border-2 border-slate-200 border-t-[#0098D4] animate-spin" />
+    <div
+      className="min-h-[60vh] flex items-center justify-center bg-white opacity-0"
+      style={{ animation: 'mostDelayShow 0.18s ease 0.22s forwards' }}
+      role="status"
+      aria-label="Loading page"
+    >
+      <svg
+        className="w-9 h-9 animate-spin"
+        style={{ animationDuration: '0.75s' }}
+        viewBox="0 0 40 40"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <linearGradient id="mostRouteLoaderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#0F7BFF" />
+            <stop offset="100%" stopColor="#F97316" />
+          </linearGradient>
+        </defs>
+        <circle cx="20" cy="20" r="16" stroke="#E2E8F0" strokeWidth="3" />
+        <path
+          d="M20 4 A16 16 0 0 1 36 20"
+          stroke="url(#mostRouteLoaderGrad)"
+          strokeWidth="3"
+          strokeLinecap="round"
+        />
+      </svg>
     </div>
   );
 }

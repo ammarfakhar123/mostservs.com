@@ -160,6 +160,8 @@ export default function AccreditationStrip({ onOpenEnquiry }) {
                       src={acc.src}
                       alt={acc.alt}
                       title={acc.name}
+                      loading="lazy"
+                      decoding="async"
                       className="max-h-10 sm:max-h-11 w-auto object-contain filter grayscale-0 contrast-105 pointer-events-none"
                     />
                   </div>
